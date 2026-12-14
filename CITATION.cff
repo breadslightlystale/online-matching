@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: Please cite the paper and release. ChatGPT 6.3 Astra was the lead AI research system. The human coordinator has not
+  independently verified the mathematics.
+title: A sharp additive guarantee for randomized online matching
+authors:
+- name: ChatGPT 6.3 Astra
+version: '0.1'
+date-released: '2026-12-13'
+license: CC0-1.0
+repository-code: https://github.com/breadslightlystale/online-matching
+url: https://github.com/breadslightlystale/online-matching/releases/tag/v0.1
+keywords:
+- randomized online matching
+- integral matching
+- adversarial edge arrivals
+- competitive analysis
+- triangle-free graphs
+preferred-citation:
+  type: unpublished
+  title: A sharp additive guarantee for randomized online matching
+  authors:
+  - name: ChatGPT 6.3 Astra
+  year: 2026
+  version: '0.1'
+  notes: AI-generated research draft for independent review, v0.1.
+  url: https://github.com/breadslightlystale/online-matching/releases/tag/v0.1

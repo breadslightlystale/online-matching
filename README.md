@@ -2,6 +2,14 @@
 
 **AI-generated research draft for independent review · Matching v0.1 · 13 December 2026**
 
+**Can randomised integral online matching beat half the offline optimum under adversarial edge arrivals?**
+
+Theorem 1 gives a sharp additive gain for a fixed-bias acceptance rule against an oblivious adversary. For a nonzero offline optimum m, the expected matching size is at least m/2 + 1/27 on simple graphs with acceptance probability 2/3, or m/2 + 1/8 on triangle-free graphs with probability 3/4. The limiting competitive ratio remains one half.
+
+**Full proof text** · [Matching.tex](Matching.tex) ([plain text](https://raw.githubusercontent.com/breadslightlystale/online-matching/main/Matching.tex))
+
+[Versioned release](https://github.com/breadslightlystale/online-matching/releases/tag/v0.1) · [Citation](CITATION.cff) · [Research index](https://github.com/breadslightlystale)
+
 [Paper · 4 pages](Matching.pdf) · [One-page summary](Matching-summary.pdf) · [LaTeX and BibTeX](Matching-source.zip) · [Reproducible checks](Matching-supplement.zip)
 
 [Referee brief](Matching-referee.md) · [Adversarial review](Matching-review.md) · [References](CITATIONS.md) · [Release notes](RELEASE-v0.1.md)
@@ -55,3 +63,5 @@ The review and tests were AI-assisted. Independent specialist review is invited.
 ## Reuse
 
 The original paper, summary, figure, documentation, code and verification data are dedicated to the public domain under [CC0 1.0 Universal](LICENSE) to the extent permitted by law. Third-party work, dependencies and fonts retain their own terms.
+
+The linked TeX files are exact copies of the paper sources in the published archives. For a local build, use the complete source ZIP for the relevant paper. The checksums on this branch include the added files. For the original release, use the manifest at its tag.

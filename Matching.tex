@@ -1,0 +1,122 @@
+\documentclass[12pt,a4paper]{article}
+\newcommand{\edition}{Matching v0.1}
+\input{layout}
+\hypersetup{pdftitle={A sharp additive guarantee for randomized online matching}}
+\begin{document}
+\pdfbookmark[1]{Results and model}{start}
+\heading{A sharp additive guarantee for\\randomized online matching}
+\subheading{Integral matchings under adversarial edge arrivals}
+
+Edges arrive one at a time. An algorithm must choose immediately whether to keep each edge, and no two kept edges may meet. Always taking an available edge guarantees half the offline optimum. Can a rule with just one fixed coin bias guarantee strictly more?
+
+We show that accepting each available edge with probability $2/3$ guarantees an expected gain of at least $1/27$ of an edge above half the optimum. Four vertices suffice to make this exact. On triangle-free graphs the best fixed bias is $3/4$ and the sharp gain is $1/8$.
+
+\step{Model and rule.} The input is a nonempty stream of distinct edges of a simple unweighted undirected graph on $n$ vertices. An adversary fixes the stream independently of the random bits. Decisions are irrevocable. The algorithm sees only the prefix, without advance notice of the last edge. If duplicates are presented, keep only the first occurrence of each edge before applying the rule.
+
+Fix $p\in[1/2,1]$. Start with $A=\varnothing$. If neither endpoint of an arriving edge is covered by $A$, add it with probability $p$ using an independent coin. Otherwise discard it. Write $m>0$ for the maximum matching size in the whole stream. The algorithm needs neither $n$ nor $m$.
+
+\step{Theorem 1.} For every such stream the output satisfies
+\[
+ \boxed{\quad \gain\ \ge\
+ \begin{cases}
+ (2p-1)(1-p)^2 & \text{on general graphs},\\[2pt]
+ (2p-1)(1-p) & \text{on triangle-free graphs}.
+ \end{cases}\quad} \tag{1}
+\]
+In each graph class the bound is sharp for every fixed $p$. For odd $m$ the sharp guarantee in both classes is $p-1/2$.
+
+\step{Corollary 2.} The respective choices $p=2/3$ and $p=3/4$ give
+\[
+ \frac{\E|A|}{m}\ge \frac12+\frac{2}{27n}
+ \quad\text{and}\quad
+ \frac{\E|A|}{m}\ge \frac12+\frac{1}{4n}.
+ \tag{2}
+\]
+Both corrections have optimal order $1/n$, even on bipartite graphs. The leading constants in the optimal competitive ratios remain undetermined here.
+
+\step{Context.} \Wajc{} [1] established the order of the correction for fractional assignments. Here every run returns an actual matching. We include the upper bound of \GKM{} [2] in Section 3. This draft makes no priority claim.
+
+\page{1. Why a positive gain survives}
+Fix a maximum matching $M$. At the end let $B$ and $Z$ count its pairs with both or neither endpoint covered by $A$, respectively. Let $U$ count covered vertices outside $V(M)$. Set $D=B+Z+U$. Counting covered vertices gives
+\[
+ 2|A|-m=B-Z+U=D-2Z,\qquad D\equiv m\pmod 2. \tag{3}
+\]
+
+\step{Turning a defect into a gain.} Let $S$ be the sum over edges of $M$ of the probability that both endpoints are free on arrival. An available edge is accepted with probability $p$. A pair ending uncovered must have been available and rejected. Thus $\E B\ge pS$ and $\E Z\le(1-p)S$. In particular $p\E Z\le(1-p)\E B$, so $\E Z\le(1-p)\E D$. Equation (3) yields
+\[
+             2\E|A|-m\ge (2p-1)\E D. \tag{4}
+\]
+For odd $m$, $D\ge1$. This gives $p-1/2$ as claimed, which implies both lines of (1) since $1-p\le1/2$.
+
+\step{The last two pairs.} Suppose $m$ is even. Stop at the first prefix with exactly $m-2$ vertices covered, all in distinct pairs of $M$. Use the empty prefix if $m=2$. Every run with $D=0$ visits this state. Indeed, each acceptance covers two new vertices and the final covered set on such a run contains exactly one vertex of each pair and no others.
+
+Condition on any such stopping history. Two pairs, say $ab$ and $cd$, are untouched. To end with $D=0$ there must be exactly one more acceptance, joining these pairs. The four possible cross edges split into the two classes shown below.
+\art
+Within each class the edges have disjoint endpoints. In a triangle-free graph, two cross edges cannot share an endpoint, since the opposite pair is an edge of $M$. Thus at most one class can occur.
+
+\step{Future coins.} Presample the independent coins for all remaining cross edges, including any that later become infeasible. The stream is fixed and the stopping history uses only past coins. In a class with zero, one or two remaining edges, the probability of a head count different from one is, respectively,
+\[
+             1,\qquad 1-p,\qquad p^2+(1-p)^2.
+\]
+Each is at least $1-p$, since $p^2+(1-p)^2-(1-p)=p(2p-1)\ge0$.
+
+\page{2. Completing the proof and attaining equality}
+The two classes use disjoint coins. With probability at least $(1-p)^2$, neither class has exactly one head. On a triangle-free graph the probability is at least $1-p$, since an empty class satisfies the condition automatically.
+
+\step{Why this event rules out $D=0$.} With no cross heads the necessary acceptance cannot occur. Otherwise the first cross edge showing heads has a later disjoint partner showing heads in its own class. If the run ends with $D=0$, no edge can be accepted between stopping and that first cross head. Its endpoints are therefore free and the algorithm takes it. No further acceptance would be allowed, so its partner would remain feasible and would also be taken. This contradiction covers arbitrary intervening edges.
+
+The bound holds conditionally after every stopping history. Runs that never stop already have $D>0$. Since $D$ is even, we obtain
+\[
+ \E D\ge 2\Pr(D>0)\ge
+ \begin{cases}
+  2(1-p)^2 & \text{in general},\\
+  2(1-p)   & \text{without triangles}.
+ \end{cases}
+\]
+Substitution into (4) proves the lower bounds.
+
+\step{Sharp instances.} Present the following edges from left to right. In the first two rows the optimum consists of $ab$ and $cd$.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}llcl@{}}
+\toprule
+Graph & Arrival order & $m$ & $\gain$\\
+\midrule
+Triangle with a leaf & $ac,\ ad,\ ab,\ cd$ & 2 & $(1-p)^2(2p-1)$\\
+Four-vertex path & $ac,\ ab,\ cd$ & 2 & $(1-p)(2p-1)$\\
+Single edge & $ab$ & 1 & $p-1/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Accepting an edge before $ab$ in either of the first two rows leaves a final matching of size one. If the $j$ earlier edges are all rejected, the last two disjoint edges give conditional expectation $2p$. The gain is therefore $(1-p)^j(2p-1)$, with $j=2$ or $1$. The path also proves sharpness in the bipartite class. One edge attains the odd bound. \boxend
+
+\step{Choosing the bias.} Differentiating the two gains gives $2(1-p)(2-3p)$ and $3-4p$, respectively. Their maxima are $1/27$ at $2/3$ and $1/8$ at $3/4$. For $p<1/2$ a stream of $m$ disjoint edges gives gain $m(p-1/2)$, unbounded below as $m$ grows. This settles the uniform additive question for all fixed biases.
+
+\step{Why duplicates matter.} If the rule tried again on repeated edges, the order $ac,ac,ad,ad,ab,cd$ would give gain $(1-p)^4(2p-1)$. At $p=2/3$ this is only $1/243$. Filtering duplicates restores the distinct-edge model.
+
+\page{3. The competitive ratio and its limits}
+Dividing the optimized gains by $m$ and using $m\le n/2$ gives (2). To see why the order of the correction is best possible, we give a counting version of the prefix argument of \GKM{} [2, Theorem 2.1].
+
+\step{The upper bound.} For $n\ge4$ put $r=2\lfloor n/4\rfloor$. Use $r$ vertices $u_j$ and $r$ vertices $v_j$, padding with isolated vertices. In round $i=1,\ldots,r$ reveal
+\[
+                  u_jv_{i+1-j}\quad (1\le j\le i).
+\]
+The prefix through round $i$ has optimum $i$, since its last round matches all active vertices. Let $X_i$ be the algorithm's matching size at that time. A ratio $\alpha$ guaranteed on all fixed streams requires $\E X_i\ge\alpha i$ for each prefix. The decisions there have the same law whether or not the stream continues.
+
+Price each vertex of index $j$ on either side at $\max\{r/2+1-j,0\}$. Every edge of round $i$ has endpoint prices summing to at least $r+1-i$. If accepted, it contributes exactly $r+1-i$ to $\sum_i X_i$. Each vertex is used at most once, so
+\[
+ \alpha\frac{r(r+1)}2\le\sum_{i=1}^r\E X_i\le
+ 2\sum_{j=1}^{r/2}(r/2+1-j)=\frac r2\left(\frac r2+1\right).
+\]
+Hence $\alpha\le1/2+1/(2r+2)$. The same price calculation works with fractional edge weights. The examples are bipartite, giving the claimed upper bound in both graph classes. \boxend
+
+\step{Scope and checks.} The input has a fixed order and an unknown stopping time. Sharpness in (1) concerns the additive guarantee of this family. The supplementary checks cover every four-vertex stream symbolically and every five-vertex stream at $p=2/3$. The proof uses no computer-assisted exclusions.
+
+\step{Research history.} ChatGPT 6.3 Astra produced the original proof and draft. Further work in ChatGPT extended the theorem, reviewed the argument and prepared this release. The human coordinator organised the work without independently verifying the mathematics. This independent draft awaits specialist review. It is not an OpenAI publication.
+
+\smallskip
+{\small\raggedright
+\textbf{\sffamily\color{ink}References}\par
+[1] David Wajc. \href{https://arxiv.org/abs/2608.23350}{Asymptotically tight fractional online matching under edge arrivals}. \mbox{arXiv:2608.23350}, 2026, Section 1.\par
+[2] Buddhima Gamlath, Michael Kapralov, Andreas Maggiori, Ola Svensson and David Wajc. \href{https://arxiv.org/abs/1904.08255}{Online matching with general arrivals}. FOCS 2019, pp.~26--37. \href{https://doi.org/10.1109/FOCS.2019.00011}{doi:10.1109/FOCS.2019.00011}. Theorem 2.1 in \mbox{arXiv:1904.08255}.\par}
+\end{document}
